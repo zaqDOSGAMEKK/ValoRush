@@ -198,7 +198,7 @@ addEventListener('touchmove',e=>{for(const t of e.changedTouches){if(tl&&t.ident
 addEventListener('touchend',e=>{for(const t of e.changedTouches){if(tl&&t.identifier==tl.i){tl=null;TC.x=TC.y=0;jb.style.display=jk.style.display='none'}if(tr&&t.identifier==tr.i)tr=null;if(t.identifier==tf){FIRE=0;tf=-1}}});
 const touch=matchMedia('(pointer:coarse)').matches;
 document.querySelectorAll('#ov button[data-l]').forEach(b=>b.onclick=()=>{lv=LV[b.dataset.l];const so=+b.dataset.s||0;if(!MP&&so!=SOLO){SOLO=so;SC[0]=SC[1]=0;reset()}$('ov').style.display='none';play=1;if(!touch)try{R.domElement.requestPointerLock()}catch(_){}});
-document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!touch&&!freeM){play=0;FIRE=0;$('ov').style.display='flex'}});
+document.addEventListener('pointerlockchange',()=>setTimeout(()=>{if(!document.pointerLockElement&&!touch&&!freeM&&!wmO&&play){play=0;FIRE=0;$('ov').style.display='flex'}},250));
 $('cE').onchange=e=>ESP=e.target.checked?1:0;$('cA').onchange=e=>ABOT=e.target.checked?1:0;
 $('sn').oninput=e=>{sn=+e.target.value;$('sv').textContent=sn.toFixed(2)};
 $('gb').onclick=()=>{play=0;FIRE=0;try{document.exitPointerLock()}catch(_){}$('ov').style.display='flex'};
