@@ -303,4 +303,4 @@ function wmClose(){wmO=0;wmn.style.display='none';if(!MP)play=1;if(!touch){freeM
 function wmPick(id){const s=WP[id].s;P.ld[s]=id;P.A[s]=WP[id].mag;try{localStorage.setItem('trld',JSON.stringify(P.ld))}catch(_){}if(P.w==s){P.am=P.A[s];P.rl=0;P.zm=0}else sw(s);wmClose()}
 reset();let lt=performance.now();
 (function lp(n){requestAnimationFrame(lp);const dt=Math.min(.05,(n-lt)/1e3);lt=n;if(play)update(dt);R.render(S,cam)})(lt);
-</script></body></html>
+</script><script src="extras.js"></script></body></html>
